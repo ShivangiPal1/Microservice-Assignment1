@@ -1,0 +1,37 @@
+services:
+  user-service:
+    # Image
+    build:
+      context: ./user-service
+    ports:
+      - "1234:1234"
+    volumes:
+      - ./user-service:/app
+
+  product-service:
+    build:
+      context: ./product-service
+    ports:
+      - "5678:5678"
+    volumes:
+      - ./product-service:/app
+
+  user-db:
+    image: mongo:latest
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin
+    volumes:
+      - user-db-data:/data/db
+
+  product-db:
+    image: mongo:latest
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin
+    volumes:
+      - product-db-data:/data/db
+
+volumes:
+  user-db-data:
+  product-db-data:
